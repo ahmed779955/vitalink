@@ -1,0 +1,14 @@
+bin/
+obj/
+node_modules/
+.env
+.env.*
+!.env.example
+*.user
+.vs/
+dist/
+ai-service/.venv/
+ai-service/__pycache__/
+**/__pycache__/
+*.db
+appsettings.Development.Local.json

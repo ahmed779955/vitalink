@@ -1,0 +1,159 @@
+erDiagram
+    USERS {
+        int UserId PK
+        nvarchar FullName
+        nvarchar Email UK
+        nvarchar PhoneNumber
+        nvarchar Role "Doctor/Patient/Caregiver - immutable"
+        bit IsActive
+        datetime2 CreatedAt
+    }
+    DOCTOR_PROFILES {
+        int DoctorId PK, FK
+        nvarchar Role "CHECK = Doctor"
+        nvarchar Specialization
+    }
+    PATIENT_PROFILES {
+        int PatientId PK, FK
+        nvarchar Role "CHECK = Patient"
+        date DateOfBirth
+        nvarchar Gender
+        nvarchar MedicalHistory
+        nvarchar BaselineConditions
+    }
+    CAREGIVER_PROFILES {
+        int CaregiverId PK, FK
+        nvarchar Role "CHECK = Caregiver"
+    }
+    EMERGENCY_CONTACTS {
+        int ContactId PK
+        int PatientId FK
+        nvarchar Name
+        nvarchar PhoneNumber
+        nvarchar Relationship
+    }
+    DOCTOR_PATIENT_ASSIGNMENTS {
+        int AssignmentId PK
+        int DoctorId FK
+        int PatientId FK
+        bit IsResponsible
+        datetime2 AssignedAt
+        datetime2 EndedAt
+    }
+    CAREGIVER_PATIENT_ASSIGNMENTS {
+        int AssignmentId PK
+        int CaregiverId FK
+        int PatientId FK
+        nvarchar Relationship
+        bit CanReceiveCriticalAlerts
+        datetime2 ConsentAt "NULL = pending, no access"
+        datetime2 EndedAt
+    }
+    DEVICES {
+        int DeviceId PK
+        int PatientId FK "nullable"
+        nvarchar SerialNumber UK
+        nvarchar DeviceType
+        nvarchar Model
+        nvarchar ConnectionStatus
+        datetime2 RegisteredAt
+        datetime2 LastSeenAt
+    }
+    MEASUREMENT_TYPES {
+        int MeasurementTypeId PK
+        nvarchar Code UK
+        nvarchar DisplayName
+        nvarchar Unit "canonical unit"
+        decimal MinPlausibleValue "optional"
+        decimal MaxPlausibleValue "optional"
+    }
+    MEASUREMENTS {
+        bigint MeasurementId PK
+        guid EventId UK
+        int PatientId FK
+        int DeviceId FK "nullable"
+        nvarchar Source
+        int Sequence "nullable"
+        datetime2 MeasuredAt
+        datetime2 ReceivedAt
+    }
+    MEASUREMENT_VALUES {
+        bigint ValueId PK
+        bigint MeasurementId FK
+        int MeasurementTypeId FK
+        decimal Value
+    }
+    RISK_ASSESSMENTS {
+        bigint AssessmentId PK
+        bigint MeasurementId FK
+        int PatientId FK
+        nvarchar Source
+        nvarchar ModelVersion
+        nvarchar RiskLevel
+        decimal RiskScore
+        decimal ConfidenceScore
+        nvarchar Explanation
+        datetime2 AssessedAt
+    }
+    ALERTS {
+        guid AlertId PK
+        int PatientId FK
+        bigint TriggerAssessmentId FK "nullable"
+        bigint LastAssessmentId FK "nullable"
+        nvarchar AlertType
+        nvarchar Severity
+        nvarchar Status
+        nvarchar Message
+        int OccurrenceCount
+        datetime2 OpenedAt
+        datetime2 LastSeenAt
+        datetime2 ResolvedAt
+        int ResolvedByUserId FK "nullable"
+    }
+    ALERT_RECIPIENTS {
+        int RecipientId PK
+        guid AlertId FK
+        int UserId FK
+        datetime2 NotifiedAt
+        datetime2 ReadAt
+        datetime2 AcknowledgedAt
+    }
+    HARDWARE_COMMANDS {
+        guid CommandId PK
+        guid AlertId FK "nullable"
+        int DeviceId FK
+        int PatientId FK
+        nvarchar CommandType
+        nvarchar CommandPayload "JSON"
+        nvarchar Status
+        int AttemptCount
+        nvarchar LastError
+        datetime2 CreatedAt
+        datetime2 ExpiresAt
+        datetime2 PublishedAt
+        datetime2 DeviceReceivedAt
+        datetime2 DeviceExecutedAt
+    }
+
+    USERS ||--o| DOCTOR_PROFILES : has
+    USERS ||--o| PATIENT_PROFILES : has
+    USERS ||--o| CAREGIVER_PROFILES : has
+    PATIENT_PROFILES ||--o{ EMERGENCY_CONTACTS : has
+    DOCTOR_PROFILES ||--o{ DOCTOR_PATIENT_ASSIGNMENTS : manages
+    PATIENT_PROFILES ||--o{ DOCTOR_PATIENT_ASSIGNMENTS : monitored_by
+    CAREGIVER_PROFILES ||--o{ CAREGIVER_PATIENT_ASSIGNMENTS : cares_for
+    PATIENT_PROFILES ||--o{ CAREGIVER_PATIENT_ASSIGNMENTS : supported_by
+    PATIENT_PROFILES |o--o{ DEVICES : uses
+    DEVICES |o--o{ MEASUREMENTS : sends
+    PATIENT_PROFILES ||--o{ MEASUREMENTS : has
+    MEASUREMENTS ||--|{ MEASUREMENT_VALUES : contains
+    MEASUREMENT_TYPES ||--o{ MEASUREMENT_VALUES : defines
+    MEASUREMENTS ||--o{ RISK_ASSESSMENTS : analyzed_by
+    PATIENT_PROFILES ||--o{ ALERTS : has
+    RISK_ASSESSMENTS |o--o{ ALERTS : first_trigger
+    RISK_ASSESSMENTS |o--o{ ALERTS : latest_for
+    USERS |o--o{ ALERTS : resolves
+    ALERTS ||--|{ ALERT_RECIPIENTS : notifies
+    USERS ||--o{ ALERT_RECIPIENTS : receives
+    ALERTS |o--o{ HARDWARE_COMMANDS : causes
+    DEVICES ||--o{ HARDWARE_COMMANDS : receives

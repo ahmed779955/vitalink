@@ -1,0 +1,21 @@
+{
+  "model_name": "rpm-lstm",
+  "model_version": "REPLACE-with-version-or-date",
+  "adapter": "python_module",
+  "module_path": "vitalink_model.py",
+  "window_size": 12,
+  "min_window": 12,
+  "required_features": [
+    "Heart Rate",
+    "Respiratory Rate",
+    "Body Temperature",
+    "Oxygen Saturation",
+    "Systolic Blood Pressure",
+    "Diastolic Blood Pressure"
+  ],
+  "missing_policy": "ffill",
+  "max_age_seconds": 300,
+  "decision": { "warning_if_anomaly": true, "critical_score_at_or_above": null },
+  "sample_values": {},
+  "notes": "window_size = number of consecutive readings the model needs; state the time spacing between readings it was trained on (e.g. 1 reading per 60 s) in MODEL_HANDOFF_CHECKLIST.md."
+}

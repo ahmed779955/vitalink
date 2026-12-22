@@ -1,0 +1,7 @@
+data/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+# Large model weights: commit them only if the team agrees (or use Git LFS / a shared folder).

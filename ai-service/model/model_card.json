@@ -1,0 +1,29 @@
+{
+  "model_name": "stat-baseline",
+  "model_version": "0.1.0",
+  "adapter": "baseline",
+  "window_size": 30,
+  "min_window": 10,
+  "required_features": [
+    "Heart Rate",
+    "Respiratory Rate",
+    "Body Temperature",
+    "Oxygen Saturation",
+    "Systolic Blood Pressure",
+    "Diastolic Blood Pressure"
+  ],
+  "feature_map": {
+    "HeartRate": "Heart Rate",
+    "RespiratoryRate": "Respiratory Rate",
+    "Temperature": "Body Temperature",
+    "SpO2": "Oxygen Saturation",
+    "SystolicBloodPressure": "Systolic Blood Pressure",
+    "DiastolicBloodPressure": "Diastolic Blood Pressure"
+  },
+  "missing_policy": "ffill",
+  "max_age_seconds": 300,
+  "params": { "z_threshold": 5.0 },
+  "decision": { "warning_if_anomaly": true, "critical_score_at_or_above": null },
+  "sample_values": {},
+  "notes": "STATISTICAL PLACEHOLDER (rolling z-score). Not a trained model and not clinically validated. Replace with the team's model by changing this card."
+}

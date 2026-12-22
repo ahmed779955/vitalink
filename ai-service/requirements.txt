@@ -1,0 +1,14 @@
+fastapi>=0.110
+uvicorn[standard]>=0.27
+httpx>=0.27
+pydantic>=2.6
+numpy>=1.26
+pandas>=2.1
+python-dotenv>=1.0
+# Needed only by the sklearn adapter (pin the SAME versions the model was trained/saved with):
+scikit-learn>=1.3
+joblib>=1.3
+# Dev / tests
+pytest>=8.0
+# NOTE: when your friend delivers the model, add his pinned requirements here
+# (a pickled scikit-learn model only loads reliably with the same scikit-learn version).

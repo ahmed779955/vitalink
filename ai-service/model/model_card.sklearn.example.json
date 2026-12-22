@@ -1,0 +1,25 @@
+{
+  "model_name": "rpm-iforest",
+  "model_version": "REPLACE-with-version-or-date",
+  "adapter": "sklearn",
+  "model_path": "model.joblib",
+  "scaler_path": null,
+  "window_size": 1,
+  "min_window": 1,
+  "required_features": [
+    "Heart Rate",
+    "Respiratory Rate",
+    "Body Temperature",
+    "Oxygen Saturation",
+    "Systolic Blood Pressure",
+    "Diastolic Blood Pressure"
+  ],
+  "score_threshold": null,
+  "missing_policy": "skip",
+  "decision": { "warning_if_anomaly": true, "critical_score_at_or_above": null },
+  "sample_values": {
+    "Heart Rate": 75, "Respiratory Rate": 16, "Body Temperature": 36.8,
+    "Oxygen Saturation": 97, "Systolic Blood Pressure": 120, "Diastolic Blood Pressure": 80
+  },
+  "notes": "required_features MUST be in the exact column order used for training. score_threshold: set only if the notebook calibrated its own threshold (anomaly if -decision_function >= threshold); otherwise predict() == -1 is used."
+}
