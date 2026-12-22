@@ -126,8 +126,11 @@ Run on the delivered source, on Linux:
 
 ## Screenshots
 
-The login screen at three widths, in Arabic RTL: `docs/screenshots/login-360.png`,
-`login-768.png`, `login-1280.png`.
+The login screen, Arabic RTL (the rest of the app needs a running API and database, so it is not captured here):
+
+![Login, 768px](docs/screenshots/login-768.png)
+
+![Login, 360px](docs/screenshots/login-360.png)
 
 ## Security notes
 
